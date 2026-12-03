@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Resource - Life-Line</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f5f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #167d66;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Edit Resource</h2>
+
+    <form method="POST">
+        <label>Resource Name</label>
+        <input type="text" name="resource_name"
+               value="{{ resource[1] }}" required>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity"
+               value="{{ resource[2] }}" min="1" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ resource[3] }}" required>
+
+        <label>Availability</label>
+        <select name="availability" required>
+            <option value="Available" {% if resource[4] == 'Available' %}selected{% endif %}>Available</option>
+            <option value="Distributed" {% if resource[4] == 'Distributed' %}selected{% endif %}>Distributed</option>
+            <option value="Out of Stock" {% if resource[4] == 'Out of Stock' %}selected{% endif %}>Out of Stock</option>
+        </select>
+
+        <button type="submit">Update Resource</button>
+    </form>
+
+    <a href="/resources">Back to Resources</a>
+</div>
+</body>
+</html>
