@@ -105,10 +105,12 @@
         </p>
 
         <form method="POST" action="/login">
+        {% csrf_token %}
 
     <label>Username</label>
     <input
         type="text"
+        
         name="username"
         placeholder="Enter username"
         required

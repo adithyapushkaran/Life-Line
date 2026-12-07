@@ -75,6 +75,7 @@
         <p>Rescue Team Login</p>
 
         <form action="/rescue-login" method="POST">
+            {% csrf_token %}
             <input type="text" name="username"
                    placeholder="Rescue Team Username" required>
 
